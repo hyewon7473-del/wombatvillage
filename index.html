@@ -1,0 +1,25 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { Game } from "@/game/Game";
+
+const TITLE = "동그라미 마을 | 주민들과 푸는 의료기기 퀴즈";
+const DESCRIPTION =
+  "웜뱃, 카피바라, 마멋, 쿼카가 사는 마을을 산책하며 의료기기 인허가 문제를 주고받는 게임";
+
+export const Route = createFileRoute("/")({
+  ssr: false,
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Index,
+});
+
+function Index() {
+  return <Game />;
+}
